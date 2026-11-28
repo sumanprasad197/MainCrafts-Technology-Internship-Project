@@ -199,4 +199,4 @@ Final documentation, project cleanup and repository preparation are part of the 
 
 ## Author
 
-**Developed as a Python Full Stack Web Development Internship Project.**
+**Developed as a Python Full Stack Web Development Internship Project by Suman Prasad Sahoo.**
