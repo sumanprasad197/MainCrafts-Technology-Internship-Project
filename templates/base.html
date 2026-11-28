@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#FFFFFF">
+
+    <title>{% block title %}User Management System{% endblock %}</title>
+
+    <!-- Google Sans Flex typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- MAIN NAVIGATION -->
+            <nav
+                class="sidebar-navigation"
+                aria-label="Main navigation"
+            >
+
+                <a
+                    href="/"
+                    class="nav-link"
+                    data-route="/"
+                >
+                    <span class="nav-indicator"></span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a
+                    href="/users"
+                    class="nav-link"
+                    data-route="/users"
+                >
+                    <span class="nav-indicator"></span>
+                    <span>Users</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script src="/static/script.js" defer></script>
+
+</body>
+</html>

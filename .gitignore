@@ -1,0 +1,74 @@
+
+# ==========================================
+# PYTHON
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
+
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# PYTHON DEVELOPMENT TOOLS
+# ==========================================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# PYCHARM / JETBRAINS
+# ==========================================
+
+.idea/
+*.iml
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+.flaskenv
+
+# ==========================================
+# TEMPORARY AND LOG FILES
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==========================================
+# SQLITE TEMPORARY FILES
+# ==========================================
+
+*.db-journal
+*.sqlite-journal
+*.db-wal
+*.db-shm
+
+# NOTE:
+# database.db is intentionally NOT ignored.
+# It will remain available for the project submission.
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

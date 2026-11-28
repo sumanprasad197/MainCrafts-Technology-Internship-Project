@@ -1,0 +1,1307 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     PAGE HEADER
+=========================================== -->
+
+<header class="page-header">
+
+    <p class="eyebrow">USER MANAGEMENT</p>
+
+    <h1 class="page-title">
+        Users<span class="title-accent">.</span>
+    </h1>
+
+    <p class="page-description">
+        Manage registered user records.
+    </p>
+
+</header>
+
+<!-- FLASH SUCCESS AND ERROR MESSAGES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-messages" aria-live="polite">
+
+            {% for category, message in messages %}
+
+                <div
+                    class="alert alert--{{ category }}"
+                    role="status"
+                >
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+     USER MANAGEMENT SECTION
+=========================================== -->
+
+<section aria-label="User records">
+
+    <div class="table-toolbar">
+
+        <!-- SEARCH, SORT AND FILTER CONTROLS -->
+        <div class="table-toolbar-controls">
+
+            <!-- SEARCH -->
+            <div class="search-wrapper">
+
+                <label for="user-search" class="visually-hidden">
+                    Search users
+                </label>
+
+                <input
+                    type="search"
+                    id="user-search"
+                    class="search-input"
+                    placeholder="Search by name or email..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- SORT MENU -->
+            <div class="toolbar-dropdown" id="sort-dropdown">
+
+                <button
+                    type="button"
+                    class="toolbar-icon-button"
+                    id="sort-trigger"
+                    aria-label="Sort users"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="sort-menu"
+                    title="Sort users"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M8 4v16"></path>
+                        <path d="m4 8 4-4 4 4"></path>
+                        <path d="m4 16 4 4 4-4"></path>
+                        <path d="M16 4v16"></path>
+                        <path d="m12 8 4-4 4 4"></path>
+                        <path d="m12 16 4 4 4-4"></path>
+                    </svg>
+
+                    <span>Sort</span>
+
+                </button>
+
+
+                <div
+                    class="toolbar-dropdown-menu"
+                    id="sort-menu"
+                    role="group"
+                    aria-label="Sort users by"
+                    hidden
+                >
+
+                    <p class="toolbar-menu-heading">SORT BY</p>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-sort-value="default"
+                        aria-pressed="true"
+                    >
+                        Default
+                        <span class="menu-option-check">✓</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-sort-value="name-asc"
+                        aria-pressed="false"
+                    >
+                        Name: A–Z
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-sort-value="name-desc"
+                        aria-pressed="false"
+                    >
+                        Name: Z–A
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-sort-value="id-asc"
+                        aria-pressed="false"
+                    >
+                        ID: Low to High
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-sort-value="id-desc"
+                        aria-pressed="false"
+                    >
+                        ID: High to Low
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTER MENU -->
+            <div class="toolbar-dropdown" id="filter-dropdown">
+
+                <button
+                    type="button"
+                    class="toolbar-icon-button"
+                    id="filter-trigger"
+                    aria-label="Filter users by role"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="filter-menu"
+                    title="Filter users"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 5h16l-6.5 7.5v5L10.5 20v-7.5L4 5Z"></path>
+                    </svg>
+
+                    <span>Filter</span>
+
+                </button>
+
+
+                <div
+                    class="toolbar-dropdown-menu"
+                    id="filter-menu"
+                    role="group"
+                    aria-label="Filter users by role"
+                    hidden
+                >
+
+                    <p class="toolbar-menu-heading">FILTER BY ROLE</p>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-filter-role="all"
+                        aria-pressed="true"
+                    >
+                        All Roles
+                        <span class="menu-option-check">✓</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-filter-role="Admin"
+                        aria-pressed="false"
+                    >
+                        Admin
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-filter-role="Editor"
+                        aria-pressed="false"
+                    >
+                        Editor
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="toolbar-menu-option"
+                        data-filter-role="Viewer"
+                        aria-pressed="false"
+                    >
+                        Viewer
+                        <span class="menu-option-check"></span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD USER BUTTON -->
+        <button
+            type="button"
+            class="button button--red"
+            id="open-add-user"
+        >
+            Add user
+        </button>
+
+    </div>
+
+
+    <!-- USER TABLE -->
+
+    <div class="table-container">
+
+        <table class="user-table" aria-label="Registered users">
+
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Registration Date</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if users %}
+
+                    {% for user in users %}
+
+                        <tr data-user-row>
+
+                            <!-- USER ID -->
+                            <td>
+                                USR-{{ "%04d"|format(user["id"]) }}
+                            </td>
+
+
+                            <!-- FULL NAME -->
+                            <td>
+                                {{ user["name"] }}
+                            </td>
+
+
+                            <!-- EMAIL -->
+                            <td>
+                                {{ user["email"] }}
+                            </td>
+
+
+                            <!-- ROLE -->
+                            <td>
+
+                                <span class="role-label">
+                                    {{ user["role"] }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- REGISTRATION DATE -->
+                            <td>
+                                {{ user["registered_at"][:10] }}
+                            </td>
+
+
+                            <!-- ACTIONS -->
+
+                            <td>
+                                <div class="table-actions">
+
+                                    <!-- EDIT BUTTON -->
+                                    <button
+                                        type="button"
+                                        class="action-button edit-user-button"
+                                        aria-label="Edit {{ user['name'] }}"
+                                        data-user-id="{{ user['id'] }}"
+                                        data-user-name="{{ user['name'] }}"
+                                        data-user-email="{{ user['email'] }}"
+                                        data-user-role="{{ user['role'] }}"
+                                    >
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="16"
+                                            height="16"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="m16 4 4 4"></path>
+                                            <path d="m4 20 4-.8L19.5 7.7a2.1 2.1 0 0 0-3-3L5 16.2 4 20Z"></path>
+                                        </svg>
+
+                                        <span>Edit</span>
+
+                                    </button>
+
+
+                                    <!-- DELETE BUTTON -->
+                                    <button
+                                        type="button"
+                                        class="action-button action-button--delete delete-user-button"
+                                        aria-label="Delete {{ user['name'] }}"
+                                        data-user-id="{{ user['id'] }}"
+                                        data-user-name="{{ user['name'] }}"
+                                        data-user-email="{{ user['email'] }}"
+                                    >
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="16"
+                                            height="16"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5"></path>
+                                            <path d="M14 11v5"></path>
+                                        </svg>
+
+                                        <span>Delete</span>
+
+                                    </button>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <!-- EMPTY DATABASE STATE -->
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <p class="empty-state-title">
+                                    No users added yet
+                                </p>
+
+                                <p class="empty-state-description">
+                                    Registered user records will appear here.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ADD USER MODAL
+=========================================== -->
+
+<div
+    class="modal-backdrop"
+    id="add-user-modal"
+    hidden
+>
+
+    <section
+        class="modal-dialog add-user-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-user-title"
+        aria-describedby="add-user-description"
+        tabindex="-1"
+    >
+
+        <!-- MODAL TOP ACCENT -->
+
+        <div class="modal-accent-line"></div>
+
+
+        <!-- MODAL HEADER -->
+
+        <header class="modal-header">
+
+            <div class="modal-heading">
+
+                <h2 class="modal-title" id="add-user-title">
+                    Add user<span class="title-accent">.</span>
+                </h2>
+
+                <p
+                    class="modal-subtitle"
+                    id="add-user-description"
+                >
+                    Create a new user account.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-add-user"
+                aria-label="Close add user dialog"
+            >
+                &times;
+            </button>
+
+        </header>
+
+
+        <!-- USER FORM -->
+        <form
+            id="add-user-form"
+            method="POST"
+            action="{{ url_for('create_user') }}"
+        >
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label for="full-name" class="form-label">
+                    Full name
+                </label>
+
+                <div class="input-with-icon">
+
+                    <svg
+                        class="field-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                    </svg>
+
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="name"
+                        class="form-input"
+                        placeholder="Enter full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL ADDRESS -->
+
+            <div class="form-group">
+
+                <label for="email-address" class="form-label">
+                    Email address
+                </label>
+
+                <div class="input-with-icon">
+
+                    <svg
+                        class="field-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="m3 7 9 7 9-7"></path>
+                    </svg>
+
+                    <input
+                        type="email"
+                        id="email-address"
+                        name="email"
+                        class="form-input"
+                        placeholder="Enter email address"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ROLE DROPDOWN -->
+
+            <div class="form-group role-group">
+
+                <label
+                    for="role-select-trigger"
+                    class="form-label"
+                    id="role-label"
+                >
+                    Role
+                </label>
+
+
+                <!-- DROPDOWN TRIGGER -->
+
+                <button
+                    type="button"
+                    class="role-select-trigger"
+                    id="role-select-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="role-options"
+                >
+
+                    <svg
+                        class="field-icon role-main-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <path d="m12 3 9 5-9 5-9-5 9-5Z"></path>
+                        <path d="m3 12 9 5 9-5"></path>
+                        <path d="m3 16 9 5 9-5"></path>
+                    </svg>
+
+                    <span id="selected-role">
+                        Select a role
+                    </span>
+
+                    <svg
+                        class="dropdown-chevron"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                    >
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- CUSTOM ROLE OPTIONS -->
+
+                <div
+                    class="role-options"
+                    id="role-options"
+                    role="listbox"
+                    aria-labelledby="role-label"
+                    hidden
+                >
+
+                    <!-- ADMIN OPTION -->
+
+                    <button
+                        type="button"
+                        class="role-option admin-option {% if admin_exists|default(false) %}admin-unavailable{% else %}admin-available{% endif %}"
+                        role="option"
+                        data-role="Admin"
+                        aria-selected="false"
+                        {% if admin_exists|default(false) %}
+                        aria-disabled="true"
+                        disabled
+                        {% endif %}
+                    >
+
+                        <svg
+                            class="role-option-icon admin-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Admin
+                            </span>
+
+                            <span class="role-option-description">
+                                Only one Admin can exist in the system.
+                            </span>
+
+                        </span>
+
+                        {% if admin_exists|default(false) %}
+
+                            <span class="role-status already-assigned">
+                                Already assigned
+                            </span>
+
+                        {% else %}
+
+                            <span class="role-status ready-to-assign">
+                                Ready to assign
+                            </span>
+
+                        {% endif %}
+
+                    </button>
+
+
+                    <!-- EDITOR OPTION -->
+
+                    <button
+                        type="button"
+                        class="role-option"
+                        role="option"
+                        data-role="Editor"
+                        aria-selected="false"
+                    >
+
+                        <svg
+                            class="role-option-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="m16 4 4 4"></path>
+                            <path d="m4 20 4-.8L19.5 7.7a2.1 2.1 0 0 0-3-3L5 16.2 4 20Z"></path>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Editor
+                            </span>
+
+                        </span>
+
+                    </button>
+
+
+                    <!-- VIEWER OPTION -->
+
+                    <button
+                        type="button"
+                        class="role-option"
+                        role="option"
+                        data-role="Viewer"
+                        aria-selected="false"
+                    >
+
+                        <svg
+                            class="role-option-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Viewer
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ROLE INFORMATION -->
+
+                <p class="role-note">
+                    Only one Admin can be assigned in the system.
+                </p>
+
+                <input
+                    type="hidden"
+                    id="selected-role-value"
+                    name="role"
+                    value=""
+                >
+
+            </div>
+
+
+            <!-- MODAL FOOTER -->
+
+            <footer class="modal-footer">
+
+                <button
+                    type="button"
+                    class="button button--outline"
+                    id="cancel-add-user"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="button button--red"
+                    id="save-user-button"
+                >
+                    Save user
+                </button>
+
+            </footer>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- ==================================================
+     EDIT USER MODAL
+=================================================== -->
+
+<div
+    class="modal-backdrop"
+    id="edit-user-modal"
+    hidden
+>
+
+    <section
+        class="modal-dialog add-user-dialog edit-user-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-user-title"
+        aria-describedby="edit-user-description"
+        tabindex="-1"
+    >
+
+        <!-- RED ACCENT LINE -->
+
+        <div class="modal-accent-line"></div>
+
+
+        <!-- MODAL HEADER -->
+
+        <header class="modal-header">
+
+            <div class="modal-heading">
+
+                <h2 class="modal-title" id="edit-user-title">
+                    Edit user<span class="title-accent">.</span>
+                </h2>
+
+                <p
+                    class="modal-subtitle"
+                    id="edit-user-description"
+                >
+                    Update user account information.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-edit-user"
+                aria-label="Close edit user dialog"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <!-- EDIT USER FORM -->
+
+        <form
+            id="edit-user-form"
+            method="POST"
+            action="/users/0/update"
+        >
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label
+                    for="edit-full-name"
+                    class="form-label"
+                >
+                    Full name
+                </label>
+
+                <div class="input-with-icon">
+
+                    <svg
+                        class="field-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                    </svg>
+
+                    <input
+                        type="text"
+                        id="edit-full-name"
+                        name="name"
+                        class="form-input"
+                        placeholder="Enter full name"
+                        maxlength="100"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL ADDRESS -->
+
+            <div class="form-group">
+
+                <label
+                    for="edit-email-address"
+                    class="form-label"
+                >
+                    Email address
+                </label>
+
+                <div class="input-with-icon">
+
+                    <svg
+                        class="field-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="m3 7 9 7 9-7"></path>
+                    </svg>
+
+                    <input
+                        type="email"
+                        id="edit-email-address"
+                        name="email"
+                        class="form-input"
+                        placeholder="Enter email address"
+                        maxlength="254"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ROLE DROPDOWN -->
+
+            <div class="form-group role-group">
+
+                <label
+                    for="edit-role-select-trigger"
+                    class="form-label"
+                >
+                    Role
+                </label>
+
+
+                <!-- ROLE SELECTOR -->
+
+                <button
+                    type="button"
+                    class="role-select-trigger"
+                    id="edit-role-select-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="edit-role-options"
+                >
+
+                    <svg
+                        class="field-icon role-main-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <path d="m12 3 9 5-9 5-9-5 9-5Z"></path>
+                        <path d="m3 12 9 5 9-5"></path>
+                        <path d="m3 16 9 5 9-5"></path>
+                    </svg>
+
+                    <span id="edit-selected-role">
+                        Select a role
+                    </span>
+
+                    <svg
+                        class="dropdown-chevron"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                    >
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- ROLE OPTIONS -->
+
+                <div
+                    class="role-options"
+                    id="edit-role-options"
+                    role="listbox"
+                    aria-label="Select user role"
+                    hidden
+                >
+
+                    <!-- ADMIN -->
+
+                    <button
+                        type="button"
+                        class="role-option admin-option admin-available"
+                        id="edit-admin-option"
+                        data-role="Admin"
+                        role="option"
+                        aria-selected="false"
+                    >
+
+                        <svg
+                            class="role-option-icon admin-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Admin
+                            </span>
+
+                            <span class="role-option-description">
+                                Only one Admin can exist in the system.
+                            </span>
+
+                        </span>
+
+                        <span
+                            class="role-status ready-to-assign"
+                            id="edit-admin-status"
+                        >
+                            Ready to assign
+                        </span>
+
+                    </button>
+
+
+                    <!-- EDITOR -->
+
+                    <button
+                        type="button"
+                        class="role-option"
+                        data-role="Editor"
+                        role="option"
+                        aria-selected="false"
+                    >
+
+                        <svg
+                            class="role-option-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="m16 4 4 4"></path>
+                            <path d="m4 20 4-.8L19.5 7.7a2.1 2.1 0 0 1-3-3L5 16.2 4 20Z"></path>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Editor
+                            </span>
+
+                        </span>
+
+                    </button>
+
+
+                    <!-- VIEWER -->
+
+                    <button
+                        type="button"
+                        class="role-option"
+                        data-role="Viewer"
+                        role="option"
+                        aria-selected="false"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+
+                        <span class="role-option-content">
+
+                            <span class="role-option-name">
+                                Viewer
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ROLE RESTRICTION NOTE -->
+
+                <p class="role-note" id="edit-role-note">
+                    Only one Admin can be assigned in the system.
+                </p>
+
+                <input
+                    type="hidden"
+                    id="edit-selected-role-value"
+                    name="role"
+                    value=""
+                >
+
+            </div>
+
+
+            <!-- MODAL FOOTER -->
+
+            <footer class="modal-footer">
+
+                <button
+                    type="button"
+                    class="button button--outline"
+                    id="cancel-edit-user"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="button button--red"
+                    id="save-edit-user"
+                >
+                    Save changes
+                </button>
+
+            </footer>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- ==================================================
+     DELETE USER CONFIRMATION MODAL
+=================================================== -->
+
+<div
+    class="modal-backdrop"
+    id="delete-user-modal"
+    hidden
+>
+
+    <section
+        class="modal-dialog add-user-dialog delete-user-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-user-title"
+        aria-describedby="delete-user-description"
+        tabindex="-1"
+    >
+
+        <!-- RED ACCENT LINE -->
+
+        <div class="modal-accent-line"></div>
+
+
+        <!-- MODAL HEADER -->
+
+        <header class="modal-header">
+
+            <div class="modal-heading">
+
+                <h2 class="modal-title" id="delete-user-title">
+                    Delete user<span class="title-accent">?</span>
+                </h2>
+
+                <p
+                    class="modal-subtitle"
+                    id="delete-user-description"
+                >
+                    You are about to permanently delete this user account.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-delete-user"
+                aria-label="Close delete confirmation"
+            >
+                &times;
+            </button>
+
+        </header>
+
+
+        <!-- SELECTED USER INFORMATION -->
+
+        <div class="delete-user-information">
+
+            <p class="delete-user-label">
+                USER TO BE DELETED
+            </p>
+
+            <p
+                class="delete-user-name"
+                id="delete-user-name"
+            >
+            </p>
+
+            <p
+                class="delete-user-email"
+                id="delete-user-email"
+            >
+            </p>
+
+        </div>
+
+
+        <!-- WARNING MESSAGE -->
+
+        <p class="delete-warning-message">
+            This action cannot be undone. The user record
+            will be permanently removed.
+        </p>
+
+
+        <!-- DELETE FORM -->
+
+        <form
+            id="delete-user-form"
+            method="POST"
+            action="/users/0/delete"
+        >
+
+            <footer class="modal-footer">
+
+                <button
+                    type="button"
+                    class="button button--outline"
+                    id="cancel-delete-user"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="button button--danger"
+                    id="confirm-delete-user"
+                >
+                    Delete user
+                </button>
+
+            </footer>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}
